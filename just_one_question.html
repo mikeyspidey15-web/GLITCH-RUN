@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLITCHRUN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#f7f7fb;min-height:100vh}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(720px,100%);background:#151b31;border:1px solid #293253;border-radius:28px;padding:34px;box-shadow:0 24px 80px #0006;text-align:center}
+h1{font-size:clamp(32px,7vw,58px);margin:0 0 12px}p{color:#b9c0d8;line-height:1.6}
+#game{margin:24px auto;width:min(420px,100%);height:260px;background:#0d1327;border-radius:20px;position:relative;overflow:hidden;border:1px solid #303a61}
+.dot{position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;cursor:pointer;transition:.12s}
+button{border:0;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#111827;margin:8px}
+.hidden{display:none}.choice{min-width:130px}
+.resource{display:inline-block;margin:8px;padding:12px 16px;border-radius:12px;background:#222b49;color:#fff;text-decoration:none}
+.small{font-size:13px;color:#8992ad}
+</style>
+</head>
+<body>
+<div class="page" id="home">
+  <div class="card">
+    <h1>GLITCHRUN</h1>
+    <p>Hit the dot as many times as you can in 20 seconds.</p>
+    <div id="score">Score: 0 · Time: 20</div>
+    <div id="game"></div>
+    <button id="start">Start Game</button>
+  </div>
+</div>
+
+<div class="page hidden" id="question">
+  <div class="card">
+    <h1>Do you like this game?</h1>
+    <p>There are no wrong answers.</p>
+    <button class="choice" onclick="reveal()">YES</button>
+    <button class="choice" onclick="reveal()">NO</button>
+  </div>
+</div>
+
+<div class="page hidden" id="message">
+  <div class="card">
+    <h1>It's okay to like trans people.</h1>
+    <p>People deserve respect and kindness regardless of whether they're transgender, cisgender, gay, straight, or still figuring themselves out.</p>
+    <hr style="border:0;border-top:1px solid #293253;margin:26px 0">
+    <h2>Need support?</h2>
+    <p>If you're struggling with substance use or addiction, talking to a trusted adult, counselor, doctor, or qualified support service can be a good first step. You don't have to handle everything alone.</p>
+    <a class="resource" href="https://www.thetrevorproject.org/get-help/" target="_blank">LGBTQ+ youth support</a>
+    <a class="resource" href="https://988lifeline.org/" target="_blank">988 Crisis Lifeline</a>
+    <p class="small">The Trevor Project currently offers free, confidential LGBTQ+ youth crisis support by phone, text, and chat.</p>
+    <button onclick="location.reload()">Play again</button>
+  </div>
+</div>
+
+<script>
+const game=document.getElementById('game'),scoreEl=document.getElementById('score'),start=document.getElementById('start');
+let score=0,time=20,timer,active=false;
+function spawn(){
+  game.innerHTML='';
+  const d=document.createElement('div'); d.className='dot';
+  d.style.left=Math.random()*(game.clientWidth-34)+'px';
+  d.style.top=Math.random()*(game.clientHeight-34)+'px';
+  d.onclick=()=>{score++;scoreEl.textContent=`Score: ${score} · Time: ${time}`;spawn()};
+  game.appendChild(d);
+}
+start.onclick=()=>{
+ if(active)return; active=true; score=0; time=20; start.disabled=true; spawn();
+ timer=setInterval(()=>{
+   time--;scoreEl.textContent=`Score: ${score} · Time: ${time}`;
+   if(time<=0){clearInterval(timer);active=false;document.getElementById('home').classList.add('hidden');document.getElementById('question').classList.remove('hidden')}
+ },1000);
+};
+function reveal(){document.getElementById('question').classList.add('hidden');document.getElementById('message').classList.remove('hidden')}
+</script>
+</body>
+</html>
